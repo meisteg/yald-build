@@ -10,8 +10,8 @@ target:
 repos:
   meta-yocto:
     url: https://git.yoctoproject.org/meta-yocto
-    tag: yocto-6.0.1
-    commit: 8251bdad5fda780a000fb41e6eda82eadf0fa39e
+    tag: yocto-6.0.5
+    commit: e941c69844c28fc40c4f149251f7281207525abe
     path: layers/meta-yocto
     layers:
       meta-poky:
@@ -19,16 +19,16 @@ repos:
 
   openembedded-core:
     url: https://git.openembedded.org/openembedded-core
-    tag: yocto-6.0.1
-    commit: 06dd66e6220e5ce4ed4b9af4d8231ae5f0a8ce80
+    tag: yocto-6.0.5
+    commit: 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f
     path: layers/openembedded-core
     layers:
       meta:
 
   bitbake:
     url: https://git.openembedded.org/bitbake
-    tag: yocto-6.0.1
-    commit: 22021758e66737bcf68dfd2b74adc6a0cb1d42d9
+    tag: yocto-6.0.5
+    commit: 6e260eb6ab1631607ea414d9ff8ede1155faa5d9
     path: layers/bitbake
     layers:
       .: disabled
@@ -39,12 +39,18 @@ repos:
   meta-openembedded:
     url: https://github.com/openembedded/meta-openembedded
     branch: wrynose
-    commit: 100027977216601000cbefc42c2ff6cf667e7b5e
+    commit: e720cf76b3437f106682805e21e9dfcd0558d6ea
     path: layers/meta-openembedded
     layers:
       meta-oe:
       meta-python:
       meta-networking:
+
+  meta-linux-mainline:
+      url: https://github.com/betafive/meta-linux-mainline
+      branch: wrynose
+      commit: 74f27fe93aaa43847ca0e7da8976c6fa7796cb1d
+      path: layers/meta-linux-mainline
 
 local_conf_header:
   reduce_diskspace: |

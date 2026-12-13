@@ -4,3 +4,4 @@ header:
 local_conf_header:
   enable_cve_check: |
     OE_FRAGMENTS += "core/yocto/sbom-cve-check"
+    SPDX_INCLUDE_COMPILED_SOURCES:pn-linux-stable = "1"
