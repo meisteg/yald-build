@@ -20,12 +20,6 @@ $ kas-container build kas/<machine>.yaml
 
 Replace `<machine>` with `yald-x86-64`.
 
-### Build the Software Development Kit (SDK)
-
-```bash
-$ kas-container build kas/<machine>.yaml:kas/sdk.yaml
-```
-
 ### Build with CVE check enabled
 
 ```bash

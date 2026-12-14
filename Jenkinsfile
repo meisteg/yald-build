@@ -52,18 +52,10 @@ pipeline {
                             )
                         }
                     }
-                    stage('sdk') {
-                        steps {
-                            sh """
-                                set -o pipefail
-                                kas-container build kas/${MACHINE}.yaml:kas/ci.yaml:kas/sdk.yaml 2>&1 | tee logs/sdk_${MACHINE}.log
-                            """
-                        }
-                    }
                     stage('artifacts') {
                         steps {
                             dir("build/tmp/deploy") {
-                                nexusUpload("images/${MACHINE}/*-${MACHINE}.rootfs.*, images/${MACHINE}/bzImage, sdk/*.sh")
+                                nexusUpload("images/${MACHINE}/*-${MACHINE}.rootfs.*, images/${MACHINE}/bzImage")
                             }
                         }
                     }
