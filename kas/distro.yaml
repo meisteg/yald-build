@@ -39,19 +39,42 @@ repos:
   meta-openembedded:
     url: https://github.com/openembedded/meta-openembedded
     branch: wrynose
-    commit: e720cf76b3437f106682805e21e9dfcd0558d6ea
+    commit: 83abf5454cc243a09fcde1f08044636906d35be8
     path: layers/meta-openembedded
     layers:
       meta-oe:
       meta-python:
       meta-networking:
+      meta-filesystems:
 
   meta-linux-mainline:
-      url: https://github.com/betafive/meta-linux-mainline
-      branch: wrynose
-      commit: 74f27fe93aaa43847ca0e7da8976c6fa7796cb1d
-      path: layers/meta-linux-mainline
+    url: https://github.com/betafive/meta-linux-mainline
+    branch: wrynose
+    commit: 74f27fe93aaa43847ca0e7da8976c6fa7796cb1d
+    path: layers/meta-linux-mainline
+
+  meta-virtualization:
+    url: https://git.yoctoproject.org/meta-virtualization
+    branch: wrynose
+    commit: 1ee467f53b170aa6a86283942c31885af15c3bb6
+    path: layers/meta-virtualization
+
+  meta-bootc:
+    url: https://github.com/oerosproject/meta-bootc
+    branch: master
+    commit: 0b2c8ec12fb3f65fbe87fe1c9ea28533c0ae0360
+    path: layers/meta-bootc
+    layers:
+      meta-bootc:
 
 local_conf_header:
-  reduce_diskspace: |
-    INHERIT += "rm_work"
+  bootc: |
+    OE_FRAGMENTS += "bootc/base"
+    OE_FRAGMENTS += "bootc/rm-work"
+    OE_FRAGMENTS += "bootc/sysext"
+
+    # RPMs are not supported at this time
+    PACKAGE_CLASSES = "package_ipk"
+
+    # Enable development registry
+    OE_FRAGMENTS += "yald/dev-registry"

@@ -1,6 +1,10 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
+SRC_URI += " \
+    file://yald-aliases.sh \
+"
+
 do_install:append () {
-    install -m 0755 ${S}/share/dot.profile ${D}${ROOT_HOME}/.profile
-    install -m 0755 ${S}/share/dot.bashrc ${D}${ROOT_HOME}/.bashrc
+    install -d ${D}${sysconfdir}/profile.d/
+    install -m 0644 ${S}/yald-aliases.sh ${D}${sysconfdir}/profile.d/
 }

@@ -1,5 +1,13 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
+# The linux-%.bbappend in meta-virtualization doesn't include the virtualization
+# components unless a Yocto kernel is used. However, when the virtualization
+# include is made here, a duplicate include warning is seen. Inhibit the include
+# (which is skipped) in meta-virtualization to avoid this warning.
+SKIP_META_VIRT_KERNEL_INCLUDE = "1"
+META_VIRT_KERNEL_CHECK_WARNING_INHIBIT = "1"
+require ${@bb.utils.contains('DISTRO_FEATURES', 'virtualization', 'recipes-kernel/linux/linux-yocto_virtualization.inc', '', d)}
+
 SRC_URI += " \
     file://firewalld.cfg \
     file://vfio.cfg \
