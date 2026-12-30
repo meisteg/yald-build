@@ -50,7 +50,7 @@ repos:
   meta-linux-mainline:
     url: https://github.com/betafive/meta-linux-mainline
     branch: wrynose
-    commit: 74f27fe93aaa43847ca0e7da8976c6fa7796cb1d
+    commit: 056763a58e06cf2fe64ab014a30467e9a1796f97
     path: layers/meta-linux-mainline
 
   meta-virtualization:
