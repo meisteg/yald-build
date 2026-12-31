@@ -13,6 +13,7 @@ SRC_URI += " \
     file://vfio.cfg \
     file://watchdog.cfg \
     file://kernel-config.cfg \
+    file://vmware-display.cfg \
 "
 
 # Required for firewalld
